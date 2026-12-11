@@ -262,6 +262,7 @@ Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed re
 ## Credits
 
 - [Eugene van der Merwe](https://github.com/eugenevdm)
+- [kta1kri](https://github.com/kta1kri) - Security
 
 ## License
 
