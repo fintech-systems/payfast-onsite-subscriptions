@@ -28,6 +28,12 @@
     },
     "require": {
         "php": "^8.3",
+        "illuminate/contracts": "^13.0",
+        "illuminate/database": "^13.0",
+        "illuminate/http": "^13.0",
+        "illuminate/queue": "^13.0",
+        "illuminate/routing": "^13.0",
+        "illuminate/support": "^13.0",
         "symfony/dotenv": "*",
         "livewire/livewire": "*",
         "moneyphp/money": "*",
@@ -36,11 +42,11 @@
         "guzzlehttp/guzzle": "*",
         "guzzlehttp/psr7": "*"
     },
-    "require-dev": {          
-        "orchestra/testbench": "9",
+    "require-dev": {
+        "orchestra/testbench": "^11.0",
         "spatie/laravel-ray": "*",
-        "pestphp/pest": "^2.36",
-        "pestphp/pest-plugin-drift": "^2.5"
+        "pestphp/pest": "^4.4",
+        "pestphp/pest-plugin-drift": "^4.1"
     },
     "extra": {
         "laravel": {

@@ -2,6 +2,7 @@
 
 ## 2026-12-11
 
+- Update the minimum Laravel version to 13
 - Reject forged Payfast notifications, reported by kta1kri
 
 All notable changes to `payfast-onsite-subscriptions` will be documented in this file.
