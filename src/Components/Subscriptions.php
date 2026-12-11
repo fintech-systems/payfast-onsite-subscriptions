@@ -2,9 +2,11 @@
 
 namespace FintechSystems\PayFast\Components;
 
+use Carbon\Carbon;
 use FintechSystems\Payfast\Facades\Payfast;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
 use Livewire\Component;
 
 class Subscriptions extends Component
@@ -56,7 +58,7 @@ class Subscriptions extends Component
 
     public function cancelSubscription(): void
     {
-        \FintechSystems\Payfast\Facades\Payfast::debug('Cancelling subscription for ' . $this->user->subscriptions()->active()->first()->payfast_token, 'warning');
+        Payfast::debug('Cancelling subscription for '.$this->user->subscriptions()->active()->first()->payfast_token, 'warning');
 
         $this->user->subscription('default')->cancel2();
 
@@ -74,9 +76,9 @@ class Subscriptions extends Component
 
         ray("updateCard has been called with this token: $payfast_token");
 
-        $url = \FintechSystems\Payfast\Facades\Payfast::url() . "/recurring/update/$payfast_token?return=" . \FintechSystems\Payfast\Facades\Payfast::updateCardCallbackUrl() . "/user/profile?card_updated=true";
+        $url = Payfast::url()."/recurring/update/$payfast_token?return=".Payfast::updateCardCallbackUrl().'/user/profile?card_updated=true';
 
-        $message = "updateCard is going to redirect()->to this URL: " . $url;
+        $message = 'updateCard is going to redirect()->to this URL: '.$url;
 
         Log::debug($message);
 
@@ -101,7 +103,7 @@ class Subscriptions extends Component
         $this->plan = $planId;
 
         if ($this->user->onGenericTrial()) {
-            list($id, $frequency) = explode('|', $this->plan);
+            [$id, $frequency] = explode('|', $this->plan);
 
             if ($frequency === 'monthly') {
                 $this->afterTrialNextDueDate = $this->user->trialEndsAt()->addMonth()->addDay()->format('jS \o\f F Y');
@@ -125,7 +127,7 @@ class Subscriptions extends Component
         if ($this->user->onGenericTrial() && ! $this->user->subscribed('default')) {
             $billingDate = $this->user->trialEndsAt()->addDay();
 
-            list($planId, $frequency) = explode('|', $this->plan);
+            [$planId, $frequency] = explode('|', $this->plan);
 
             if ($frequency === 'monthly') {
                 $billingDate = $billingDate->addMonth();
@@ -144,14 +146,14 @@ class Subscriptions extends Component
         }
 
         if (! isset($billingDate)) {
-            $billingDate = \Carbon\Carbon::now()->format('Y-m-d');
+            $billingDate = Carbon::now()->format('Y-m-d');
         }
 
         if ($this->user->subscribed('default') && $this->user->subscription('default')->onGracePeriod()) {
             $this->mergeFields = array_merge($this->mergeFields, ['amount' => 0]);
         }
 
-        $this->identifier = \FintechSystems\Payfast\Facades\Payfast::createOnsitePayment(
+        $this->identifier = Payfast::createOnsitePayment(
             $this->plan,
             $billingDate,
             $this->mergeFields
@@ -173,7 +175,7 @@ class Subscriptions extends Component
     /**
      * Render the component.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function render()
     {

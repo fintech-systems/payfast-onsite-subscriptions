@@ -14,7 +14,7 @@ class SubscriptionPaymentFailed
     /**
      * The billable entity.
      *
-     * @var \Illuminate\Database\Eloquent\Model
+     * @var Model
      */
     public $billable;
 
@@ -28,8 +28,6 @@ class SubscriptionPaymentFailed
     /**
      * Create a new event instance.
      *
-     * @param  \Illuminate\Database\Eloquent\Model  $billable
-     * @param  array  $payload
      * @return void
      */
     public function __construct(Model $billable, array $payload)

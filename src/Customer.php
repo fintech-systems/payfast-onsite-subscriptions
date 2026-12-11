@@ -3,9 +3,10 @@
 namespace FintechSystems\Payfast;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
- * @property \FintechSystems\Payfast\Billable $billable
+ * @property Billable $billable
  */
 class Customer extends Model
 {
@@ -28,7 +29,7 @@ class Customer extends Model
     /**
      * Get the billable model related to the customer.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo
+     * @return MorphTo
      */
     public function billable()
     {

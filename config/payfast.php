@@ -8,7 +8,7 @@ return [
     'passphrase' => env('PAYFAST_PASSPHRASE'),
 
     'test_mode' => env('PAYFAST_TEST_MODE'),
-    'test_mode_callback_url' => env('PAYFAST_TEST_MODE_CALLBACK_URL',config('app.url')),
+    'test_mode_callback_url' => env('PAYFAST_TEST_MODE_CALLBACK_URL', config('app.url')),
 
     'trial_days' => env('PAYFAST_TRIAL_DAYS', 30),
 
@@ -41,7 +41,7 @@ return [
             'plans' => [
                 [
                     'name' => 'Startup',
-                    'short_description' => "",
+                    'short_description' => '',
                     'monthly' => [
                         'setup_amount' => 69000,
                         'recurring_amount' => 69000,
@@ -61,7 +61,7 @@ return [
                 ],
                 [
                     'name' => 'Business',
-                    'short_description' => "",                    
+                    'short_description' => '',
                     'monthly' => [
                         'setup_amount' => 199000,
                         'recurring_amount' => 199000,
@@ -78,7 +78,7 @@ return [
                     'archived' => false,
                     'cta' => '30 DAY FREE TRIAL',
                     'mostPopular' => true,
-                ],                
+                ],
             ],
         ],
     ],

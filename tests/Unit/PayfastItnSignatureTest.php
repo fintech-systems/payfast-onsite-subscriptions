@@ -10,7 +10,7 @@ it('builds the Payfast ITN signature from the posted field order and passphrase'
         'item_name' => 'Test Item',
     ];
 
-    $signature = (new PayfastItn())->sign($payload, 'jt7NOE43FZPn');
+    $signature = (new PayfastItn)->sign($payload, 'jt7NOE43FZPn');
 
     expect($signature)->toBe('711830950e3c917da00a3193efecdfb8');
 });

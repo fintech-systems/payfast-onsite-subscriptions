@@ -14,30 +14,21 @@ class PaymentSucceeded
 
     /**
      * The billable entity.
-     *
-     * @var Model
      */
     public Model $billable;
 
     /**
      * The receipt instance.
-     *
-     * @var Receipt
      */
     public Receipt $receipt;
 
     /**
      * The webhook payload.
-     *
-     * @var array
      */
     public array $payload;
 
     /**
      * Create a new event instance.
-     *
-     * @param Receipt $receipt
-     * @param array $payload
      */
     public function __construct(Receipt $receipt, array $payload)
     {

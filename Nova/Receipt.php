@@ -2,14 +2,13 @@
 
 namespace App\Nova;
 
-use Laravel\Nova\Fields\ID;
 use Illuminate\Http\Request;
-use Laravel\Nova\Fields\Stack;
-use Laravel\Nova\Fields\Text;
-use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\DateTime;
-use Laravel\Nova\Http\Requests\NovaRequest;
+use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Fields\Number;
+use Laravel\Nova\Fields\Stack;
+use Laravel\Nova\Fields\Text;
 
 class Receipt extends Resource
 {
@@ -30,7 +29,7 @@ class Receipt extends Resource
     /**
      * The grouping for the resources navigation menu
      */
-    public static $group = "Subscriptions";
+    public static $group = 'Subscriptions';
 
     /**
      * The columns that should be searched.
@@ -48,7 +47,6 @@ class Receipt extends Resource
     /**
      * Get the fields displayed by the resource.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function fields(Request $request)
@@ -66,15 +64,15 @@ class Receipt extends Resource
 
             Text::make('Item Description')->readonly()->hideFromIndex(),
 
-            Stack::make('Amounts',[
+            Stack::make('Amounts', [
                 Number::make('Amount Gross')->readonly(),
 
                 Number::make('Amount Fee')->readonly(),
-    
+
                 Number::make('Amount Net')->readonly(),
             ]),
-            
-            Text::make('Subscriber', function() {
+
+            Text::make('Subscriber', function () {
                 return $this->billable->email;
             }),
 
@@ -92,7 +90,6 @@ class Receipt extends Resource
     /**
      * Get the cards available for the request.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function cards(Request $request)
@@ -103,7 +100,6 @@ class Receipt extends Resource
     /**
      * Get the filters available for the resource.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function filters(Request $request)
@@ -114,7 +110,6 @@ class Receipt extends Resource
     /**
      * Get the lenses available for the resource.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function lenses(Request $request)
@@ -125,7 +120,6 @@ class Receipt extends Resource
     /**
      * Get the actions available for the resource.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function actions(Request $request)

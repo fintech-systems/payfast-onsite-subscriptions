@@ -9,8 +9,6 @@ trait ManagesReceipts
 {
     /**
      * Get all the receipts for the Billable model.
-     *
-     * @return MorphMany
      */
     public function receipts(): MorphMany
     {

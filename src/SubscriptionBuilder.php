@@ -8,73 +8,52 @@ class SubscriptionBuilder
 {
     /**
      * The Billable model that is subscribing.
-     *
-     * @var Billable
      */
     protected Billable $billable;
 
     /**
      * The name of the subscription.
-     *
-     * @var string
      */
     protected string $name;
 
     /**
      * The plan of the subscription.
-     *
-     * @var int
      */
     protected int $plan;
 
     /**
      * The quantity of the subscription.
-     *
-     * @var int
      */
     protected int $quantity = 1;
 
     /**
      * The days until the trial will expire.
-     *
-     * @var int|null
      */
     protected ?int $trialDays;
 
     /**
      * Indicates that the trial should end immediately.
-     *
-     * @var bool
      */
     protected bool $skipTrial = false;
 
     /**
      * The coupon code being applied to the customer.
-     *
-     * @var string|null
      */
     protected ?string $coupon;
 
     /**
      * The metadata to apply to the subscription.
-     *
-     * @var array
      */
     protected array $metadata = [];
 
     /**
      * The return url which will be triggered upon starting the subscription.
-     *
-     * @var string|null
      */
     protected ?string $returnTo;
 
     /**
      * Create a new subscription builder instance.
      *
-     * @param Billable $billable
-     * @param string $name
-     * @param int $plan
      * @return void
      */
     public function __construct(Billable $billable, string $name, int $plan)
@@ -100,7 +79,6 @@ class SubscriptionBuilder
     /**
      * Specify the number of days for the trial.
      *
-     * @param int $trialDays
      * @return $this
      */
     public function trialDays(int $trialDays): static
@@ -138,7 +116,6 @@ class SubscriptionBuilder
     /**
      * The metadata to apply to a new subscription.
      *
-     * @param  array  $metadata
      * @return $this
      */
     public function withMetadata(array $metadata): static
@@ -151,8 +128,6 @@ class SubscriptionBuilder
     /**
      * The return url which will be triggered upon starting the subscription.
      *
-     * @param string $returnTo
-     * @param string $checkoutParameter
      * @return $this
      */
     public function returnTo(string $returnTo, string $checkoutParameter = 'checkout'): static
@@ -167,9 +142,6 @@ class SubscriptionBuilder
      * Generate a pay link for a subscription.
      *
      * TODO This has very specific Paddle code and should be removed
-     *
-     * @param  array  $options
-     * @return string
      */
     public function create(array $options = []): string
     {
@@ -196,8 +168,6 @@ class SubscriptionBuilder
      * Build the payload for subscription creation.
      *
      * TODO This looks like Paddle specific code and should be removed
-     *
-     * @return array
      */
     protected function buildPayload(): array
     {
@@ -210,8 +180,6 @@ class SubscriptionBuilder
 
     /**
      * Get the days until the trial will expire for the Paddle payload.
-     *
-     * @return int|null
      */
     protected function getTrialEndForPayload(): ?int
     {
@@ -224,9 +192,6 @@ class SubscriptionBuilder
 
     /**
      * Get the plan prices for the Payfast payload.
-     *
-     * @param bool $trialing
-     * @return array
      */
     protected function getPlanPricesForPayload(bool $trialing = true): array
     {

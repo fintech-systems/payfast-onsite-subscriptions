@@ -17,8 +17,6 @@ class Payment implements Arrayable, Jsonable, JsonSerializable
 
     /**
      * The amount of the payment.
-     *
-     * @var string
      */
     public string $amount;
 
@@ -26,8 +24,6 @@ class Payment implements Arrayable, Jsonable, JsonSerializable
      * The currency of the payment.
      *
      * TODO This most likely doesn't exist in Payfast
-     *
-     * @var string
      */
     public string $currency;
 
@@ -75,8 +71,6 @@ class Payment implements Arrayable, Jsonable, JsonSerializable
 
     /**
      * Get the used currency for the payment.
-     *
-     * @return \Money\Currency
      */
     public function currency(): Currency
     {
@@ -97,7 +91,7 @@ class Payment implements Arrayable, Jsonable, JsonSerializable
     /**
      * Get the date of the payment as a Carbon instance.
      *
-     * @return \Carbon\Carbon
+     * @return Carbon
      */
     public function date()
     {

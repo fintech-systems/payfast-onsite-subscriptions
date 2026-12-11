@@ -1,8 +1,9 @@
 <?php
 
-uses(\Tests\Feature\FeatureTestCase::class);
+uses(FeatureTestCase::class);
 use Carbon\Carbon;
 use FintechSystems\Payfast\Subscription;
+use Tests\Feature\FeatureTestCase;
 
 test('cannot swap while on trial', function () {
     $subscription = new Subscription(['trial_ends_at' => now()->addDay()]);
@@ -17,7 +18,7 @@ test('customers can perform subscription checks', function () {
 
     $subscription = $billable->subscriptions()->create([
         'name' => 'main',
-        'payfast_token' => "244",
+        'payfast_token' => '244',
         'plan' => '0|test',
         'payfast_status' => Subscription::STATUS_ACTIVE,
     ]);
@@ -55,7 +56,7 @@ test('customers can check if their subscription is on trial', function () {
 
     $subscription = $billable->subscriptions()->create([
         'name' => 'main',
-        'payfast_token' => "244",
+        'payfast_token' => '244',
         'plan' => '0|test',
         'payfast_status' => Subscription::STATUS_TRIALING,
         'trial_ends_at' => Carbon::tomorrow(),
@@ -88,7 +89,7 @@ test('customers can check if their subscription is cancelled', function () {
 
     $subscription = $billable->subscriptions()->create([
         'name' => 'main',
-        'payfast_token' => "244",
+        'payfast_token' => '244',
         'plan' => '0|test',
         'payfast_status' => Subscription::STATUS_DELETED,
         'ends_at' => Carbon::tomorrow(),
@@ -109,7 +110,7 @@ test('customers can check if the grace period is over', function () {
 
     $subscription = $billable->subscriptions()->create([
         'name' => 'main',
-        'payfast_token' => "244",
+        'payfast_token' => '244',
         'plan' => '0|test',
         'payfast_status' => Subscription::STATUS_DELETED,
         'ends_at' => Carbon::yesterday(),
@@ -130,7 +131,7 @@ test('customers can check if the subscription is paused', function () {
 
     $subscription = $billable->subscriptions()->create([
         'name' => 'main',
-        'payfast_token' => "244",
+        'payfast_token' => '244',
         'plan' => '0|test',
         'payfast_status' => Subscription::STATUS_PAUSED,
     ]);
@@ -150,7 +151,7 @@ test('subscriptions can be on a paused grace period', function () {
 
     $subscription = $billable->subscriptions()->create([
         'name' => 'main',
-        'payfast_token' => "244",
+        'payfast_token' => '244',
         'plan' => '0|test',
         'payfast_status' => Subscription::STATUS_ACTIVE,
         'paused_from' => Carbon::tomorrow(),

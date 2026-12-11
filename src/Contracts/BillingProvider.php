@@ -2,6 +2,4 @@
 
 namespace FintechSystems\Payfast\Contracts;
 
-interface BillingProvider
-{
-}
+interface BillingProvider {}

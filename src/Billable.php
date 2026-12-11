@@ -10,15 +10,12 @@ use FintechSystems\Payfast\Concerns\PerformsCharges;
 trait Billable
 {
     use ManagesCustomer;
-    use ManagesSubscriptions;
     use ManagesReceipts;
+    use ManagesSubscriptions;
     use PerformsCharges;
 
     /**
      * Get the default Payfast API options for the current Billable model.
-     *
-     * @param  array  $options
-     * @return array
      */
     public function payfastOptions(array $options = []): array
     {

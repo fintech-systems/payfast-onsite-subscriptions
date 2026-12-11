@@ -10,9 +10,6 @@ trait ManagesCustomer
 {
     /**
      * Create a customer record for the billable model.
-     *
-     * @param  array  $attributes
-     * @return Customer
      */
     public function createAsCustomer(array $attributes = []): Customer
     {
@@ -21,8 +18,6 @@ trait ManagesCustomer
 
     /**
      * Get the customer related to the billable model.
-     *
-     * @return MorphOne
      */
     public function customer(): MorphOne
     {
@@ -47,8 +42,6 @@ trait ManagesCustomer
 
     /**
      * Get the billable model's email address to associate with Payfast.
-     *
-     * @return string|null
      */
     public function payfastEmail(): ?string
     {

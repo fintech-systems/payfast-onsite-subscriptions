@@ -6,8 +6,6 @@ trait Prorates
 {
     /**
      * Indicates if the plan change should be prorated.
-     *
-     * @var bool
      */
     protected bool $prorate = true;
 
@@ -38,7 +36,6 @@ trait Prorates
     /**
      * Set the prorating behavior for the plan change.
      *
-     * @param bool $prorate
      * @return $this
      */
     public function setProration(bool $prorate = true): static

@@ -23,6 +23,6 @@ class Order extends Model
             'ip_address' => $_SERVER['REMOTE_ADDR'],
         ]);
 
-        return $newRecord->id . '-' . Carbon::now()->format('YmdHis');
+        return $newRecord->id.'-'.Carbon::now()->format('YmdHis');
     }
 }

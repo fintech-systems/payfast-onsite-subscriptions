@@ -2,15 +2,15 @@
 
 namespace App\Nova;
 
-use App\Nova\Actions\ChangeEndsAt;
 use App\Nova\Actions\CancelSubscription;
+use App\Nova\Actions\ChangeEndsAt;
 use App\Nova\Actions\FetchSubscriptionInformation;
 use App\Nova\Actions\OverridePayfastStatus;
-use Laravel\Nova\Fields\ID;
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\Date;
+use Laravel\Nova\Fields\DateTime;
+use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
-use Laravel\Nova\Fields\DateTime;;
 
 class Subscription extends Resource
 {
@@ -31,7 +31,7 @@ class Subscription extends Resource
     /**
      * The grouping for the resources navigation menu
      */
-    public static $group = "Subscriptions";
+    public static $group = 'Subscriptions';
 
     /**
      * The columns that should be searched.
@@ -48,7 +48,6 @@ class Subscription extends Resource
     /**
      * Get the fields displayed by the resource.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function fields(Request $request)
@@ -56,9 +55,10 @@ class Subscription extends Resource
         return [
             ID::make(__('ID'), 'id')->sortable(),
 
-            Text::make('Subscriber', function() {
-                $url = config('nova.path') . '/resources/users/' . $this->billable->id;
+            Text::make('Subscriber', function () {
+                $url = config('nova.path').'/resources/users/'.$this->billable->id;
                 $url = "<a href='$url' class='no-underline dim text-primary font-bold'>{$this->billable->email}</a>";
+
                 return $url;
             })->asHtml(),
 
@@ -81,7 +81,6 @@ class Subscription extends Resource
     /**
      * Get the cards available for the request.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function cards(Request $request)
@@ -92,7 +91,6 @@ class Subscription extends Resource
     /**
      * Get the filters available for the resource.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function filters(Request $request)
@@ -103,7 +101,6 @@ class Subscription extends Resource
     /**
      * Get the lenses available for the resource.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function lenses(Request $request)
@@ -114,7 +111,6 @@ class Subscription extends Resource
     /**
      * Get the actions available for the resource.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return array
      */
     public function actions(Request $request)

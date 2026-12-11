@@ -1,7 +1,8 @@
 <?php
 
+use Tests\Feature\FeatureTestCase;
 
-uses(\Tests\Feature\FeatureTestCase::class);
+uses(FeatureTestCase::class);
 
 test('billable models can create a customer record', function () {
     $user = $this->createUser();

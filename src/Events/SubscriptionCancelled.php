@@ -14,7 +14,7 @@ class SubscriptionCancelled
     /**
      * The subscription instance.
      *
-     * @var \FintechSystems\Payfast\Subscription
+     * @var Subscription
      */
     public $subscription;
 
@@ -28,8 +28,6 @@ class SubscriptionCancelled
     /**
      * Create a new event instance.
      *
-     * @param  \FintechSystems\Payfast\Subscription  $subscription
-     * @param  array  $payload
      * @return void
      */
     public function __construct(Subscription $subscription, array $payload)

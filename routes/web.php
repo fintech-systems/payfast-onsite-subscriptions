@@ -1,14 +1,13 @@
 <?php
 
 use FintechSystems\Payfast\Components\Billing;
-use FintechSystems\Payfast\Http\Controllers\WebhookController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/payfast/return', function() {
+Route::get('/payfast/return', function () {
     return view('vendor.payfast.return');
 });
 
-Route::get('/payfast/cancel', function() {
+Route::get('/payfast/cancel', function () {
     return view('vendor.payfast.cancel');
 });
 

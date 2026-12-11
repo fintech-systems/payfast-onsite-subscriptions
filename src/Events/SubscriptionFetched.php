@@ -15,14 +15,14 @@ class SubscriptionFetched
     /**
      * The billable entity.
      *
-     * @var \Illuminate\Database\Eloquent\Model
+     * @var Model
      */
     public $billable;
 
     /**
      * The subscription instance.
      *
-     * @var \FintechSystems\Payfast\Subscription
+     * @var Subscription
      */
     public $subscription;
 
@@ -36,9 +36,6 @@ class SubscriptionFetched
     /**
      * Create a new event instance.
      *
-     * @param  \Illuminate\Database\Eloquent\Model  $billable
-     * @param  \FintechSystems\Payfast\Subscription  $subscription
-     * @param  array  $payload
      * @return void
      */
     public function __construct(Model $billable, Subscription $subscription, array $payload)

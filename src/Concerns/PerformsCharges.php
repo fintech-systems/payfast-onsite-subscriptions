@@ -16,8 +16,6 @@ trait PerformsCharges
      *
      * @param  float|array  $amount
      * @param  string  $title
-     * @param  array  $options
-     * @return string
      *
      * @throws Exception
      */
@@ -38,7 +36,6 @@ trait PerformsCharges
      * Generate a pay link for a product.
      *
      * @param  int  $productId
-     * @param  array  $options
      * @return string
      */
     public function chargeProduct($productId, array $options = [])
@@ -51,7 +48,6 @@ trait PerformsCharges
     /**
      * Generate a new pay link.
      *
-     * @param  array  $payload
      * @return string
      */
     protected function generatePayLink(array $payload)

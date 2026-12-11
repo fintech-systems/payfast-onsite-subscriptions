@@ -2,16 +2,15 @@
 
 namespace App\Nova\Actions;
 
+use FintechSystems\Payfast\Subscription;
 use Illuminate\Bus\Queueable;
-use Laravel\Nova\Fields\Select;
-use Laravel\Nova\Actions\Action;
+use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
-use Laravel\Nova\Fields\ActionFields;
-use FintechSystems\Payfast\Subscription;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Contracts\Queue\ShouldQueue;
+use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Actions\DestructiveAction;
+use Laravel\Nova\Fields\ActionFields;
+use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
 class OverridePayfastStatus extends DestructiveAction
@@ -23,8 +22,6 @@ class OverridePayfastStatus extends DestructiveAction
      *
      * TODO Beware duplicate code also exists in Subscription.php
      *
-     * @param  \Laravel\Nova\Fields\ActionFields  $fields
-     * @param  \Illuminate\Support\Collection  $models
      * @return mixed
      */
     public function handle(ActionFields $fields, Collection $models)
@@ -34,8 +31,8 @@ class OverridePayfastStatus extends DestructiveAction
 
             $subscription->payfast_status = $fields->payfast_status;
 
-            if ($subscription->payfast_status == Subscription::STATUS_DELETED && !$subscription->cancelled_at) {
-                $message = ("Subscription status at Payfast is cancelled but no cancelled at date exists. Saving now() as cancelled and ended at as dates.");
+            if ($subscription->payfast_status == Subscription::STATUS_DELETED && ! $subscription->cancelled_at) {
+                $message = ('Subscription status at Payfast is cancelled but no cancelled at date exists. Saving now() as cancelled and ended at as dates.');
 
                 Log::warning($message);
 
@@ -60,7 +57,7 @@ class OverridePayfastStatus extends DestructiveAction
         return [
             Select::make('Payfast Status')
                 ->options(Subscription::uiOptions())
-                ->displayUsingLabels()
+                ->displayUsingLabels(),
         ];
     }
 }

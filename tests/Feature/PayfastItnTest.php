@@ -35,7 +35,7 @@ it('rejects a forged Payfast notification', function () {
 
 it('records a Payfast notification that Payfast confirms', function () {
     Http::fake([
-        (new PayfastItn())->validateUrl() => Http::response('VALID', 200),
+        (new PayfastItn)->validateUrl() => Http::response('VALID', 200),
     ]);
 
     $this->post('/payfast/notify', signedItn())
@@ -46,7 +46,7 @@ it('records a Payfast notification that Payfast confirms', function () {
 
 it('rejects a signed Payfast notification that Payfast does not confirm', function () {
     Http::fake([
-        (new PayfastItn())->validateUrl() => Http::response('INVALID', 200),
+        (new PayfastItn)->validateUrl() => Http::response('INVALID', 200),
     ]);
 
     $this->post('/payfast/notify', signedItn())
@@ -59,7 +59,7 @@ it('rejects a signed Payfast notification from an unknown source', function () {
     config(['payfast.itn_trusted_ips' => []]);
 
     Http::fake([
-        (new PayfastItn())->validateUrl() => Http::response('VALID', 200),
+        (new PayfastItn)->validateUrl() => Http::response('VALID', 200),
     ]);
 
     $this->post('/payfast/notify', signedItn())
@@ -98,7 +98,7 @@ function signedItn(): array
         'merchant_id' => (string) config('payfast.merchant_id'),
     ];
 
-    $payload['signature'] = (new PayfastItn())->sign(
+    $payload['signature'] = (new PayfastItn)->sign(
         $payload,
         (string) config('payfast.passphrase')
     );

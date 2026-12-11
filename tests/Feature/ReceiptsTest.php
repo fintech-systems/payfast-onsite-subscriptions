@@ -1,8 +1,9 @@
 <?php
 
-uses(\Tests\Feature\FeatureTestCase::class);
+uses(FeatureTestCase::class);
 use FintechSystems\Payfast\Receipt;
 use Money\Currency;
+use Tests\Feature\FeatureTestCase;
 
 test('it can returns its amount and currency', function () {
     $receipt = new Receipt([

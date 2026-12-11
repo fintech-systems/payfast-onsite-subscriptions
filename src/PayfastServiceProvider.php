@@ -14,22 +14,22 @@ class PayfastServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->publishes([
-            __DIR__ . '/../config/payfast.php' => config_path('payfast.php'),
+            __DIR__.'/../config/payfast.php' => config_path('payfast.php'),
         ], 'config');
 
         $this->publishes([
-            __DIR__ . '/../resources/views' => resource_path('views/vendor/payfast'),
+            __DIR__.'/../resources/views' => resource_path('views/vendor/payfast'),
         ], 'views');
 
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'payfast');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'payfast');
 
         $this->publishes([
-            __DIR__ . '/../Nova' => app_path('Nova'),
+            __DIR__.'/../Nova' => app_path('Nova'),
         ], 'nova-resources');
 
-        $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
 
-        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         Livewire::component('subscriptions', Subscriptions::class);
 
@@ -43,7 +43,7 @@ class PayfastServiceProvider extends ServiceProvider
     public function register()
     {
         $this->mergeConfigFrom(
-            __DIR__ . '/../config/payfast.php',
+            __DIR__.'/../config/payfast.php',
             'payfast'
         );
 

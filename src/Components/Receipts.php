@@ -3,6 +3,7 @@
 namespace FintechSystems\Payfast\Components;
 
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 use Livewire\Component;
 
 class Receipts extends Component
@@ -21,7 +22,7 @@ class Receipts extends Component
     /**
      * Render the component.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function render()
     {

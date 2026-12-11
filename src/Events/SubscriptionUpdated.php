@@ -13,23 +13,17 @@ class SubscriptionUpdated
 
     /**
      * The subscription instance.
-     *
-     * @var Subscription
      */
     public Subscription $subscription;
 
     /**
      * The webhook payload.
-     *
-     * @var array
      */
     public array $payload;
 
     /**
      * Create a new event instance.
      *
-     * @param Subscription $subscription
-     * @param  array  $payload
      * @return void
      */
     public function __construct(Subscription $subscription, array $payload)

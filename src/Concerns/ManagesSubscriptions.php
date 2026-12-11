@@ -19,8 +19,6 @@ trait ManagesSubscriptions
      * Get all the subscriptions for the Billable model.
      *
      * Important: Sorted by `created_at` meaning the latest subscription will always be returned.
-     *
-     * @return MorphMany
      */
     public function subscriptions(): MorphMany
     {
@@ -106,9 +104,6 @@ trait ManagesSubscriptions
 
     /**
      * Get the ending date of the trial.
-     *
-     * @param string $name
-     * @return \Illuminate\Support\Carbon|null
      */
     public function trialEndsAt(string $name = 'default'): ?\Illuminate\Support\Carbon
     {
@@ -136,12 +131,8 @@ trait ManagesSubscriptions
 
     /**
      * Determine if the Billable model has a given subscription.
-     *
-     * @param string $name
-     * @param int|null $plan
-     * @return bool
      */
-    public function subscribed(string $name = 'default', int $plan = null): bool
+    public function subscribed(string $name = 'default', ?int $plan = null): bool
     {
         $subscription = $this->subscription($name);
 
@@ -154,10 +145,6 @@ trait ManagesSubscriptions
 
     /**
      * Determine if the Billable model is actively subscribed to one of the given plans.
-     *
-     * @param string $plan
-     * @param string $name
-     * @return bool
      */
     public function subscribedToPlan(string $plan, string $name = 'default'): bool
     {

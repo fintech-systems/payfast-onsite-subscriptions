@@ -3,6 +3,7 @@
 namespace FintechSystems\Payfast\Traits;
 
 use Illuminate\Contracts\Container\BindingResolutionException;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 /**
  * A set of helper methods for the Payfast Billable trait, to be added along with Billable to the user/billable model.
@@ -19,26 +20,27 @@ trait Payfast
      *  - subscribed: The name of the subscribed plan
      *
      * @return array
+     *
      * @throws BindingResolutionException
      */
-    protected function subscriptionStatus(): \Illuminate\Database\Eloquent\Casts\Attribute
+    protected function subscriptionStatus(): Attribute
     {
-        return \Illuminate\Database\Eloquent\Casts\Attribute::make(
+        return Attribute::make(
             get: function () {
                 if (! $this->subscribed('default')) {
                     if ($this->onGenericTrial()) {
-                        $status = ["on_generic_trial" => $this->trialDaysLeft()];
+                        $status = ['on_generic_trial' => $this->trialDaysLeft()];
                     } else {
                         // User has never been created as a customer
-                        $status = ["no_subscription" => ''];
+                        $status = ['no_subscription' => ''];
                     }
                 } else {
                     if ($this->subscription('default')->onGracePeriod()) {
                         // Subscription is within its grace period after cancellation.
-                        $status = ["cancelled" => $this->subscription('default')->ends_at->format('Y-m-d')];
+                        $status = ['cancelled' => $this->subscription('default')->ends_at->format('Y-m-d')];
                     } else {
                         $status = [
-                            "subscribed" => $this->planName(),
+                            'subscribed' => $this->planName(),
                         ];
                     }
                 }
@@ -52,12 +54,10 @@ trait Payfast
 
     /**
      * Get the plan name for the current subscription
-     *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute
      */
-    public function planName(): \Illuminate\Database\Eloquent\Casts\Attribute
+    public function planName(): Attribute
     {
-        return \Illuminate\Database\Eloquent\Casts\Attribute::make(
+        return Attribute::make(
             get: function () {
                 if ($this->subscriptions?->isEmpty()) {
                     return null;
@@ -79,12 +79,10 @@ trait Payfast
 
     /**
      * Get the plan frequency for the current subscription
-     *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute
      */
-    public function planFrequency(): \Illuminate\Database\Eloquent\Casts\Attribute
+    public function planFrequency(): Attribute
     {
-        return \Illuminate\Database\Eloquent\Casts\Attribute::make(
+        return Attribute::make(
             get: function () {
                 if ($this->subscriptions?->isEmpty()) {
                     return null;
@@ -104,12 +102,10 @@ trait Payfast
 
     /**
      * Get the formatted plan amount for the current subscription
-     *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute
      */
-    public function planAmount(): \Illuminate\Database\Eloquent\Casts\Attribute
+    public function planAmount(): Attribute
     {
-        return \Illuminate\Database\Eloquent\Casts\Attribute::make(
+        return Attribute::make(
             get: function () {
                 if ($this->subscriptions?->isEmpty()) {
                     return null;
@@ -127,7 +123,7 @@ trait Payfast
 
                 $amount = config('payfast.billables.user.plans')[$planId][$frequency]['recurring_amount'] ?? null;
 
-                return $amount ? 'R' . number_format($amount / 100) : null;
+                return $amount ? 'R'.number_format($amount / 100) : null;
             }
         );
     }

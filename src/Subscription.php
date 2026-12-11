@@ -3,14 +3,19 @@
 namespace FintechSystems\Payfast;
 
 use App\Models\Client;
+use App\Models\Plan;
 use App\Models\User;
 use Carbon\Carbon;
 use DateTimeInterface;
 use Exception;
 use FintechSystems\Payfast\Concerns\Prorates;
 use FintechSystems\Payfast\Facades\Payfast;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use LogicException;
 
@@ -24,10 +29,15 @@ class Subscription extends Model
     public $table = 'payfast_subscriptions';
 
     public const STATUS_ACTIVE = 'ACTIVE';
+
     public const STATUS_TRIALING = 'trialing';
+
     public const STATUS_PAST_DUE = 'past_due';
+
     public const STATUS_PAUSED = 'PAUSED';
+
     public const STATUS_DELETED = 'CANCELLED';
+
     public const STATUS_UPSTREAM = 'UPSTREAM';
 
     public static function uiOptions()
@@ -73,7 +83,7 @@ class Subscription extends Model
     /**
      * Get the billable model related to the subscription.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo
+     * @return MorphTo
      */
     public function billable()
     {
@@ -83,7 +93,7 @@ class Subscription extends Model
     /**
      * Get all of the receipts for the Billable model.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     * @return HasMany
      */
     public function receipts()
     {
@@ -103,8 +113,6 @@ class Subscription extends Model
 
     /**
      * Determine if the subscription is active, on trial, or within its grace period.
-     *
-     * @return bool
      */
     public function valid(): bool
     {
@@ -113,8 +121,6 @@ class Subscription extends Model
 
     /**
      * Determine if the subscription is active.
-     *
-     * @return bool
      */
     public function active(): bool
     {
@@ -126,7 +132,7 @@ class Subscription extends Model
     /**
      * Filter query by active.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeActive($query)
@@ -159,7 +165,7 @@ class Subscription extends Model
     /**
      * Filter query by past due.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopePastDue($query)
@@ -180,7 +186,7 @@ class Subscription extends Model
     /**
      * Filter query by recurring.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeRecurring($query)
@@ -201,7 +207,7 @@ class Subscription extends Model
     /**
      * Filter query by paused.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopePaused($query)
@@ -212,7 +218,7 @@ class Subscription extends Model
     /**
      * Filter query by not paused.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeNotPaused($query)
@@ -233,7 +239,7 @@ class Subscription extends Model
     /**
      * Filter query by on trial grace period.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeOnPausedGracePeriod($query)
@@ -244,7 +250,7 @@ class Subscription extends Model
     /**
      * Filter query by not on trial grace period.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeNotOnPausedGracePeriod($query)
@@ -265,7 +271,7 @@ class Subscription extends Model
     /**
      * Filter query by cancelled.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeCancelled($query)
@@ -276,7 +282,7 @@ class Subscription extends Model
     /**
      * Filter query by not cancelled.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeNotCancelled($query)
@@ -297,7 +303,7 @@ class Subscription extends Model
     /**
      * Filter query by ended.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeEnded($query)
@@ -318,7 +324,7 @@ class Subscription extends Model
     /**
      * Filter query by on trial.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeOnTrial($query)
@@ -339,7 +345,7 @@ class Subscription extends Model
     /**
      * Filter query by expired trial.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeExpiredTrial($query)
@@ -350,7 +356,7 @@ class Subscription extends Model
     /**
      * Filter query by not on trial.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeNotOnTrial($query)
@@ -371,7 +377,7 @@ class Subscription extends Model
     /**
      * Filter query by on grace period.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeOnGracePeriod($query)
@@ -382,7 +388,7 @@ class Subscription extends Model
     /**
      * Filter query by not on grace period.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  Builder  $query
      * @return void
      */
     public function scopeNotOnGracePeriod($query)
@@ -397,7 +403,7 @@ class Subscription extends Model
      * @param  string  $name
      * @return array
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function charge($amount, $name)
     {
@@ -458,7 +464,6 @@ class Subscription extends Model
      * Update the quantity of the subscription.
      *
      * @param  int  $quantity
-     * @param  array  $options
      * @return $this
      */
     public function updateQuantity($quantity, array $options = [])
@@ -483,7 +488,6 @@ class Subscription extends Model
      * Swap the subscription to a new Payfast plan.
      *
      * @param  string  $plan
-     * @param  array  $options
      * @return $this
      */
     public function swap($plan, array $options = [])
@@ -508,7 +512,6 @@ class Subscription extends Model
      * Swap the subscription to a new Paddle plan, and invoice immediately.
      *
      * @param  int  $plan
-     * @param  array  $options
      * @return $this
      */
     public function swapAndInvoice($plan, array $options = [])
@@ -589,14 +592,14 @@ class Subscription extends Model
             $result['data']['response']['token']
         )->firstOrFail();
 
-        Log::debug("payfast_status/status_text: ", [$result['data']['response']['status_text']]);
-        Log::debug("run_date: ", [$result['data']['response']['run_date']]);
+        Log::debug('payfast_status/status_text: ', [$result['data']['response']['status_text']]);
+        Log::debug('run_date: ', [$result['data']['response']['run_date']]);
 
         $subscription->payfast_status = $result['data']['response']['status_text'];
         $subscription->next_bill_at = $result['data']['response']['run_date'];
 
         if ($subscription->payfast_status == self::STATUS_DELETED && ! $subscription->cancelled_at) {
-            $message = ("Subscription status at Payfast is cancelled but no cancelled_at exists. Adding now() as cancellation date.");
+            $message = ('Subscription status at Payfast is cancelled but no cancelled_at exists. Adding now() as cancellation date.');
 
             Log::warning($message);
 
@@ -634,7 +637,7 @@ class Subscription extends Model
     /**
      * Get all of the modifiers for this subscription.
      *
-     * @return \Illuminate\Support\Collection
+     * @return Collection
      */
     public function modifiers()
     {
@@ -720,7 +723,6 @@ class Subscription extends Model
      *
      * Paddle version but shouldn't be in use anymore in lieu of cancelAt2
      *
-     * @param  \DateTimeInterface  $endsAt
      * @return $this
      */
     public function cancelAt(DateTimeInterface $endsAt)
@@ -748,7 +750,6 @@ class Subscription extends Model
      * and it also adds a cancelled_at field which is non-default to the standard Cashier
      * fields. This fields is useful for UI output to reminder user when they cancelled.
      *
-     * @param  \DateTimeInterface  $endsAt
      * @return $this
      */
     public function cancelAt2(DateTimeInterface $endsAt)
@@ -796,7 +797,6 @@ class Subscription extends Model
      * We're now using the Payfast version called 'runDate()'
      *
      * @return \Laravel\Paddle\Payment|null
-     *
      */
     public function nextPayment()
     {
@@ -817,7 +817,7 @@ class Subscription extends Model
      * 2022-11-01T00:00:00+02:00 for use in Payment date() method
      *
      *
-     * @return \FintechSystems\Payfast\Payment|null
+     * @return Payment|null
      */
     public function runDate()
     {
@@ -906,9 +906,8 @@ class Subscription extends Model
      * Perform a guard check to prevent change for a specific action.
      *
      * @param  string  $action
-     * @return void
      *
-     * @throws \LogicException
+     * @throws LogicException
      */
     public function guardAgainstUpdates($action): void
     {
@@ -953,7 +952,7 @@ class Subscription extends Model
 
     public function plan(): BelongsTo
     {
-        return $this->belongsTo(\App\Models\Plan::class);
+        return $this->belongsTo(Plan::class);
     }
 
     public function tenant(): BelongsTo

@@ -14,13 +14,21 @@ use Illuminate\Support\Facades\Log;
 class Payfast implements BillingProvider
 {
     private string $merchant_id;
+
     private string $merchant_key;
+
     private string $passphrase;
+
     private string $url;
+
     private array $urlCollection;
+
     private string $test_mode;
+
     private string $returnUrl;
+
     private string $cancelUrl;
+
     private string $notifyUrl;
 
     public function __construct($client)
@@ -29,7 +37,7 @@ class Payfast implements BillingProvider
 
         // TODO There is bad coding with overlap of return URLs and how prepend
         // is used. This needs to be refactored.
-        $prependUrl = "";
+        $prependUrl = '';
 
         if ($this->test_mode) {
             $this->merchant_id = $client['merchant_id_test'];
@@ -49,9 +57,9 @@ class Payfast implements BillingProvider
             //            Log::debug("In Payfast API constructor, test_mode: $this->test_mode, URL: $this->url");
         }
 
-        $this->returnUrl = $prependUrl . $client['return_url'];
-        $this->cancelUrl = $prependUrl . $client['cancel_url'];
-        $this->notifyUrl = $prependUrl . $client['notify_url'];
+        $this->returnUrl = $prependUrl.$client['return_url'];
+        $this->cancelUrl = $prependUrl.$client['cancel_url'];
+        $this->notifyUrl = $prependUrl.$client['notify_url'];
 
         $this->urlCollection = [
             'return_url' => $this->returnUrl,
@@ -64,7 +72,7 @@ class Payfast implements BillingProvider
     {
         ray("cancelSubscription is called with this token: $payfast_token")->blue();
 
-        $append = $this->test_mode ? 'testing=true' : "";
+        $append = $this->test_mode ? 'testing=true' : '';
 
         $response = Http::withHeaders($this->headers())
             ->put("https://api.payfast.co.za/subscriptions/$payfast_token/cancel?$append")
@@ -82,7 +90,6 @@ class Payfast implements BillingProvider
      *
      * To develop this method, we tried to stick to the order carefully as per the Payfast
      * documentation. The method ends up outputting a "Pay" link.
-     *
      */
     public function createCustomPayment($amount, $item, $user = [])
     {
@@ -109,21 +116,21 @@ class Payfast implements BillingProvider
         //            $data = array_merge($data, $mergeFields);
         //        }
 
-        $message = "Payfast Create Custom Payment was invoked with these merged values and will now wait for user input:";
+        $message = 'Payfast Create Custom Payment was invoked with these merged values and will now wait for user input:';
 
         $this->debug($message, 'createCustomPayment');
         $this->debug($data, 'notice');
 
         $signature = Payfast::generateApiSignature($data, $this->passphrase());
 
-        $pfData = array_merge($data, ["signature" => $signature]);
+        $pfData = array_merge($data, ['signature' => $signature]);
 
         // If in testing mode make use of either sandbox.payfast.co.za or www.payfast.co.za
         //        $testingMode = true;
         $pfHost = $this->test_mode ? 'sandbox.payfast.co.za' : 'www.payfast.co.za';
-        $htmlForm = '<form action="https://' . $pfHost . '/eng/process" method="post">';
+        $htmlForm = '<form action="https://'.$pfHost.'/eng/process" method="post">';
         foreach ($data as $name => $value) {
-            $htmlForm .= '<input name="' . $name . '" type="hidden" value=\'' . $value . '\' />';
+            $htmlForm .= '<input name="'.$name.'" type="hidden" value=\''.$value.'\' />';
         }
         $htmlForm .= '<input type="submit" value="Pay Now" /></form>';
         echo $htmlForm;
@@ -132,7 +139,6 @@ class Payfast implements BillingProvider
 
         //        $paymentIdentifier = $this->generatePaymentIdentifier($pfData);
 
-
     }
 
     /**
@@ -140,14 +146,13 @@ class Payfast implements BillingProvider
      * important aspects is ensuring that the correct billing date is sent
      * with the order, and also on renewals the initial amount is zero.
      *
-     * @param $planId
-     * @param null $billingDate
-     * @param array $mergeFields
-     * @param int $cycles
+     * @param  $planId
+     * @param  null  $billingDate
+     * @param  int  $cycles
      *
      * $mergeFields may be used to overwrite values, for example, to make the amount R 0 for subscription renewals
-     *
      * @return mixed
+     *
      * @throws Exception
      */
     public function createOnsitePayment($plan, $billingDate = null, array $mergeFields = [], int $cycles = 0)
@@ -156,7 +161,7 @@ class Payfast implements BillingProvider
 
         $planDetail = $this->getPlanDetail($plan);
 
-        ray("the plan detail is: ", $planDetail);
+        ray('the plan detail is: ', $planDetail);
 
         $data = [
             'merchant_id' => $this->merchantId(),
@@ -181,14 +186,14 @@ class Payfast implements BillingProvider
             $data = array_merge($data, $mergeFields);
         }
 
-        $message = "The Payfast onsite modal was invoked with these merged values and will now wait for user input:";
+        $message = 'The Payfast onsite modal was invoked with these merged values and will now wait for user input:';
 
         $this->debug($message, 'displayPayfastModal');
         $this->debug($data, 'notice');
 
         $signature = Payfast::generateApiSignature($data, $this->passphrase());
 
-        $pfData = array_merge($data, ["signature" => $signature]);
+        $pfData = array_merge($data, ['signature' => $signature]);
 
         return $this->generatePaymentIdentifier($pfData);
     }
@@ -200,7 +205,7 @@ class Payfast implements BillingProvider
 
         foreach ($dataArray as $key => $val) {
             if ($val !== '') {
-                $pfOutput .= $key . '=' . urlencode(trim($val)) . '&';
+                $pfOutput .= $key.'='.urlencode(trim($val)).'&';
             }
         }
 
@@ -232,7 +237,7 @@ class Payfast implements BillingProvider
 
             $level = 'debug';
 
-            $message = $caller . "#$line|" . $message;
+            $message = $caller."#$line|".$message;
         }
 
         if ($level == 'debug' && ! config('payfast.debug')) {
@@ -251,13 +256,13 @@ class Payfast implements BillingProvider
     {
         Log::debug("fetchSubscription is called with this token: $token");
 
-        $append = ($this->test_mode ? 'testing=true' : "");
+        $append = ($this->test_mode ? 'testing=true' : '');
 
         $response = Http::withHeaders($this->headers())
             ->get("https://api.payfast.co.za/subscriptions/$token/fetch?$append")
             ->json();
 
-        Log::debug("fetchSubscription response: ", [$response['data']['response']]);
+        Log::debug('fetchSubscription response: ', [$response['data']['response']]);
 
         return $response;
     }
@@ -267,14 +272,13 @@ class Payfast implements BillingProvider
      * sometimes contains an error message. By investigating the response body from the
      * Laravel HTTP Post request, we can traverse the DOM to obtain the error.
      *
-     * @param $html
      * @return string|false
      */
     private function extractErrorMessageFromHtml($html): string|bool
     {
         Log::info("extractErrorMessageFromHtml is called with this html: $html");
 
-        $doc = new DOMDocument();
+        $doc = new DOMDocument;
 
         // Suppress warnings about duplicate IDs and other HTML parsing issues
         libxml_use_internal_errors(true);
@@ -300,10 +304,10 @@ class Payfast implements BillingProvider
 
             $fullError = '';
             if ($errorNumber->length > 0) {
-                $fullError .= trim($errorNumber->item(0)->nodeValue) . ' ';
+                $fullError .= trim($errorNumber->item(0)->nodeValue).' ';
             }
             if ($errorText->length > 0) {
-                $fullError .= trim($errorText->item(0)->nodeValue) . ': ';
+                $fullError .= trim($errorText->item(0)->nodeValue).': ';
             }
             $fullError .= $errorMessage;
 
@@ -318,42 +322,41 @@ class Payfast implements BillingProvider
      * plan ID to the correct setup and recurring amounts. We do this by dividing
      * the ID of the plan by two and then choosing the monthly or yearly values.
      *
-     * @param $planId
-     * @return array
+     * @param  $planId
      */
     public function getPlanDetail($plan): array
     {
         ray("getPlanDetail is called with this plan: $plan");
-        list($planId, $frequency) = explode('|', $plan);
+        [$planId, $frequency] = explode('|', $plan);
 
         ray($planId);
 
         $plan = config('payfast.billables.user.plans')[$planId];
 
         $planDetail = [];
-        $recurringType = "";
+        $recurringType = '';
 
         if ($frequency == 'monthly') {
-            $recurringType = "Monthly";
+            $recurringType = 'Monthly';
             $planDetail['frequency'] = 3;
             $planDetail['initial_amount'] = $plan['monthly']['setup_amount'] ?? 0;
             $planDetail['recurring_amount'] = $plan['monthly']['recurring_amount'];
-            $planDetail['frequencyName'] = "Monthly";
+            $planDetail['frequencyName'] = 'Monthly';
         }
 
         if ($frequency == 'yearly') {
-            $recurringType = "Yearly";
+            $recurringType = 'Yearly';
             $planDetail['frequency'] = 6;
             $planDetail['initial_amount'] = $plan['yearly']['setup_amount'] ?? 0;
             $planDetail['recurring_amount'] = $plan['yearly']['recurring_amount'];
-            $planDetail['frequencyName'] = "Yearly";
+            $planDetail['frequencyName'] = 'Yearly';
         }
 
-        $planDetail['item_name'] = $plan['name'] . " $recurringType";
+        $planDetail['item_name'] = $plan['name']." $recurringType";
 
         $planDetail['id'] = $planId;
 
-        ray("Returning planDetail:", $planDetail);
+        ray('Returning planDetail:', $planDetail);
 
         return $planDetail;
     }
@@ -379,7 +382,7 @@ class Payfast implements BillingProvider
     {
         ray("generatePaymentIdentifier() URL: $this->url");
 
-        $response = Http::withOptions(["verify" => false])
+        $response = Http::withOptions(['verify' => false])
             ->post($this->url, $pfParameters);
 
         if (! isset($response['uuid'])) {
@@ -425,14 +428,14 @@ class Payfast implements BillingProvider
         $pfData = [
             'merchant-id' => $this->merchant_id,
             'timestamp' => Carbon::now()->toIso8601String(),
-            'version' => "v1",
+            'version' => 'v1',
         ];
 
         $signature = $this->generateApiSignature($pfData, $this->passphrase);
 
         return array_merge(
             $pfData,
-            ["signature" => $signature]
+            ['signature' => $signature]
         );
     }
 

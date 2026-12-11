@@ -32,7 +32,7 @@ abstract class FeatureTestCase extends TestCase
 
         $this->artisan('migrate')->run();
 
-        //$this->loadEnvironmentVariables();
+        // $this->loadEnvironmentVariables();
     }
 
     protected function createBillable($description = 'taylor', array $options = []): User

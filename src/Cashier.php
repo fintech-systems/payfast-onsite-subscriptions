@@ -3,7 +3,9 @@
 namespace FintechSystems\Payfast;
 
 use FintechSystems\Payfast\Exceptions\PayfastException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
+use Laravel\Paddle\Exceptions\PaddleException;
 use Money\Currencies\ISOCurrencies;
 use Money\Currency;
 use Money\Formatter\IntlMoneyFormatter;
@@ -95,10 +97,9 @@ class Cashier
      * Perform a GET Paddle API call.
      *
      * @param  string  $uri
-     * @param  array  $payload
-     * @return \Illuminate\Http\Client\Response
+     * @return Response
      *
-     * @throws \Laravel\Paddle\Exceptions\PaddleException
+     * @throws PaddleException
      */
     public static function get($uri, array $payload = [])
     {
@@ -109,10 +110,9 @@ class Cashier
      * Perform a POST Paddle API call.
      *
      * @param  string  $uri
-     * @param  array  $payload
-     * @return \Illuminate\Http\Client\Response
+     * @return Response
      *
-     * @throws \Laravel\Paddle\Exceptions\PaddleException
+     * @throws PaddleException
      */
     public static function post($uri, array $payload = [])
     {
@@ -124,10 +124,9 @@ class Cashier
      *
      * @param  string  $method
      * @param  string  $uri
-     * @param  array  $payload
-     * @return \Illuminate\Http\Client\Response
+     * @return Response
      *
-     * @throws \Laravel\Paddle\Exceptions\PaddleException
+     * @throws PaddleException
      */
     protected static function makeApiCall($method, $uri, array $payload = [])
     {
@@ -143,7 +142,6 @@ class Cashier
     /**
      * Get the default Payfast API options.
      *
-     * @param  array  $options
      * @return array
      */
     public static function payfastOptions(array $options = [])
@@ -157,7 +155,6 @@ class Cashier
     /**
      * Set the custom currency formatter.
      *
-     * @param  callable  $callback
      * @return void
      */
     public static function formatCurrencyUsing(callable $callback)
@@ -184,7 +181,7 @@ class Cashier
         $locale = $locale ?? config('cashier.currency_locale');
 
         $numberFormatter = new NumberFormatter($locale, NumberFormatter::CURRENCY);
-        $moneyFormatter = new IntlMoneyFormatter($numberFormatter, new ISOCurrencies());
+        $moneyFormatter = new IntlMoneyFormatter($numberFormatter, new ISOCurrencies);
 
         return $moneyFormatter->format($money);
     }
@@ -198,7 +195,7 @@ class Cashier
     {
         static::$runsMigrations = false;
 
-        return new static();
+        return new static;
     }
 
     /**
@@ -210,7 +207,7 @@ class Cashier
     {
         static::$registersRoutes = false;
 
-        return new static();
+        return new static;
     }
 
     /**
@@ -222,7 +219,7 @@ class Cashier
     {
         static::$deactivatePastDue = false;
 
-        return new static();
+        return new static;
     }
 
     /**

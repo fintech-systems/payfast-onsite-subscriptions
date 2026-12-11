@@ -21,24 +21,17 @@ class SubscriptionPaymentSucceeded
 
     /**
      * The receipt instance.
-     *
-     * @var Receipt
      */
     public Receipt $receipt;
 
     /**
      * The webhook payload.
-     *
-     * @var array
      */
     public array $payload;
 
     /**
      * Create a new event instance.
      *
-     * @param Model $billable
-     * @param Receipt $receipt
-     * @param  array  $payload
      * @return void
      */
     public function __construct(Model $billable, Receipt $receipt, array $payload)
@@ -50,8 +43,6 @@ class SubscriptionPaymentSucceeded
 
     /**
      * Indicates whether it is the customer’s first payment for this subscription.
-     *
-     * @return bool
      */
     public function isInitialPayment(): bool
     {

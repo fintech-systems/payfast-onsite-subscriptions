@@ -3,6 +3,8 @@
 namespace FintechSystems\Payfast;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Money\Currency;
 
 class Receipt extends Model
@@ -28,7 +30,7 @@ class Receipt extends Model
     /**
      * Get the billable model related to the receipt.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\MorphTo
+     * @return MorphTo
      */
     public function billable()
     {
@@ -38,7 +40,7 @@ class Receipt extends Model
     /**
      * Get the subscription related to the receipt.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function subscription()
     {
@@ -67,8 +69,6 @@ class Receipt extends Model
 
     /**
      * Get the used currency for the receipt.
-     *
-     * @return \Money\Currency
      */
     public function currency(): Currency
     {

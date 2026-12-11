@@ -28,7 +28,6 @@ class WebhookController extends Controller
     /**
      * Handle a Payfast webhook call and determine what to do with it.
      *
-     * @param Request $request
      * @return Response
      */
     public function __invoke(Request $request)
@@ -38,7 +37,7 @@ class WebhookController extends Controller
         $payload = $request->all();
 
         if (isset($payload['ping'])) {
-            return new Response();
+            return new Response;
         }
 
         try {
@@ -50,10 +49,10 @@ class WebhookController extends Controller
 
             WebhookReceived::dispatch($payload);
 
-            ray("Checking what kind of webhook received...");
+            ray('Checking what kind of webhook received...');
             // Non subscription payment handling
             if (! isset($payload['token'])) {
-                ray("Non subscription payment received");
+                ray('Non subscription payment received');
                 $this->nonSubscriptionPaymentReceived($payload);
 
                 WebhookHandled::dispatch([
@@ -78,7 +77,7 @@ class WebhookController extends Controller
             }
 
             if ($payload['payment_status'] == Subscription::STATUS_DELETED) {
-                ray("Subscrition cancellation received");
+                ray('Subscrition cancellation received');
                 $this->cancelSubscription($payload);
 
                 WebhookHandled::dispatch([
@@ -90,7 +89,7 @@ class WebhookController extends Controller
             }
 
             if ($payload['payment_status'] == Payment::COMPLETE) {
-                ray("Payment received");
+                ray('Payment received');
 
                 $this->applySubscriptionPayment($payload);
 
@@ -114,18 +113,17 @@ class WebhookController extends Controller
             return response('An exception occurred in the Payfast webhook controller', 500);
         }
 
-        Log::error("Abnormal Webhook termination. No Webhook interpreter was found.");
+        Log::error('Abnormal Webhook termination. No Webhook interpreter was found.');
     }
 
     /**
      * Handle one-time payment succeeded.
      *
-     * @param  array  $payload
      * @return void
      */
     protected function nonSubscriptionPaymentReceived(array $payload)
     {
-        $message = "Creating a non-subscription payment receipt...";
+        $message = 'Creating a non-subscription payment receipt...';
 
         Log::info($message);
 
@@ -147,7 +145,7 @@ class WebhookController extends Controller
 
         PaymentSucceeded::dispatch($receipt, $payload);
 
-        $message = "Created the non-subscription payment receipt.";
+        $message = 'Created the non-subscription payment receipt.';
 
         Log::notice($message);
 
@@ -156,7 +154,7 @@ class WebhookController extends Controller
 
     protected function createSubscription(array $payload)
     {
-        ray("create Subscription in webhook");
+        ray('create Subscription in webhook');
 
         $customer = $this->findOrCreateCustomer($payload);
 
@@ -183,8 +181,8 @@ class WebhookController extends Controller
      * payload item_name is empty we're working with an existing subscription that has been
      * reactivated. Check status of subscription post payment to update next_bill_at.
      *
-     * @param array $payload
      * @return \Illuminate\Http\Response
+     *
      * @throws Exception
      */
     protected function applySubscriptionPayment(array $payload)
@@ -196,13 +194,13 @@ class WebhookController extends Controller
 
             $message = "Reactivating subscription for $billable->email";
         } else {
-            $message = "Applying a subscription payment to " . $payload['token'] . "...";
+            $message = 'Applying a subscription payment to '.$payload['token'].'...';
         }
 
-        Log::debug($message . ' applySubscriptionPayment()');
+        Log::debug($message.' applySubscriptionPayment()');
 
         if (! isset($payload['amount_gross'])) {
-            throw new Exception("Unable to apply a payment to an existing subscription because amount_gross is not set. Probably cause the subscription was deleted.");
+            throw new Exception('Unable to apply a payment to an existing subscription because amount_gross is not set. Probably cause the subscription was deleted.');
         }
 
         // Create a receipt
@@ -244,15 +242,14 @@ class WebhookController extends Controller
     /**
      * Handle subscription cancelled.
      *
-     * @param  array  $payload
      * @return void
      */
     protected function cancelSubscription(array $payload)
     {
-        ray("Cancelling subscription " . $payload['token'] . "...")->orange();
+        ray('Cancelling subscription '.$payload['token'].'...')->orange();
 
         if (! $subscription = $this->findSubscription($payload['token'])) {
-            throw new MissingSubscription();
+            throw new MissingSubscription;
         }
 
         if (is_null($subscription->ends_at)) {
@@ -261,7 +258,7 @@ class WebhookController extends Controller
                 : $subscription->next_bill_at->subMinutes(1);
         }
 
-        ray("The subscription will end at " . $subscription->ends_at->format('Y-m-d'));
+        ray('The subscription will end at '.$subscription->ends_at->format('Y-m-d'));
 
         $subscription->cancelled_at = now();
         $subscription->payfast_status = $payload['payment_status'];
@@ -286,7 +283,7 @@ class WebhookController extends Controller
 
         $planId = explode('|', $customStr2)[0];
 
-        return config('payfast.billables.user.plans')[$planId]['name'] . ' ' . ucfirst(explode('|', $customStr2)[1]);
+        return config('payfast.billables.user.plans')[$planId]['name'].' '.ucfirst(explode('|', $customStr2)[1]);
     }
 
     /**
@@ -297,7 +294,7 @@ class WebhookController extends Controller
     private function findOrCreateCustomer(array $passthrough)
     {
         if (! isset($passthrough['custom_str1'], $passthrough['custom_int1'])) {
-            throw new InvalidMorphModelInPayload($passthrough['custom_str1'] . "|" . $passthrough['custom_int1']);
+            throw new InvalidMorphModelInPayload($passthrough['custom_str1'].'|'.$passthrough['custom_int1']);
         }
 
         $customer = Cashier::$customerModel::firstOrCreate([
@@ -305,7 +302,7 @@ class WebhookController extends Controller
             'billable_type' => $passthrough['custom_str1'],
         ])->billable;
 
-        ray("We found this customer", $customer);
+        ray('We found this customer', $customer);
 
         return $customer;
     }
