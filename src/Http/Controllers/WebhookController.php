@@ -11,8 +11,10 @@ use FintechSystems\Payfast\Events\SubscriptionPaymentSucceeded;
 use FintechSystems\Payfast\Events\WebhookHandled;
 use FintechSystems\Payfast\Events\WebhookReceived;
 use FintechSystems\Payfast\Exceptions\InvalidMorphModelInPayload;
+use FintechSystems\Payfast\Exceptions\InvalidWebhookCallback;
 use FintechSystems\Payfast\Exceptions\MissingSubscription;
 use FintechSystems\Payfast\Facades\Payfast;
+use FintechSystems\Payfast\PayfastItn;
 use FintechSystems\Payfast\Payment;
 use FintechSystems\Payfast\Receipt;
 use FintechSystems\Payfast\Subscription;
@@ -31,24 +33,24 @@ class WebhookController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $message = 'Incoming Webhook from Payfast';
-        Log::info($message);
-        ray($message)->blue();
+        Log::info('Incoming ITN received from Payfast');
 
         $payload = $request->all();
-
-        Log::debug($payload);
-        ray($payload)->green();
 
         if (isset($payload['ping'])) {
             return new Response();
         }
 
-        WebhookReceived::dispatch($payload);
-
-        ray("Checking what kind of webhook received...");
-
         try {
+            $itn = app(PayfastItn::class);
+            $payload = $itn->signedPayload($payload);
+            $itn->assertAuthentic($payload, (string) $request->ip());
+
+            Log::debug($payload);
+
+            WebhookReceived::dispatch($payload);
+
+            ray("Checking what kind of webhook received...");
             // Non subscription payment handling
             if (! isset($payload['token'])) {
                 $this->nonSubscriptionPaymentReceived($payload);
@@ -91,6 +93,12 @@ class WebhookController extends Controller
 
                 return new Response('Webhook applySubscriptionPayment handled');
             }
+        } catch (InvalidWebhookCallback $e) {
+            Log::warning('Rejected Payfast ITN: '.$e->getMessage(), [
+                'ip' => $request->ip(),
+            ]);
+
+            return response('Invalid Payfast notification', 400);
         } catch (Exception $e) {
             $message = $e->getMessage();
 

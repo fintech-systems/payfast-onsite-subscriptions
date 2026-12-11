@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11
+
+- Reject forged Payfast notifications, reported by kta1kri
+
 All notable changes to `payfast-onsite-subscriptions` will be documented in this file.
 
 ## v2.11 - 2025-05-09
