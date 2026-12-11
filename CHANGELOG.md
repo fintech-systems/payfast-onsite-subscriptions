@@ -2,6 +2,7 @@
 
 ## 2026-12-11
 
+- Replace PHP CS Fixer with Pint
 - Update the minimum Laravel version to 13
 - Reject forged Payfast notifications, reported by kta1kri
 
